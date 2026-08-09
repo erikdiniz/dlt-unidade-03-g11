@@ -1,0 +1,96 @@
+import { notifications } from "@mantine/notifications";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import type { EventoCustodia } from "../lib/types";
+import { listarEventos } from "../mocks/api";
+
+const POLL_MS = 500;
+
+function eventKey(evento: EventoCustodia): string {
+  return `${evento.docId}|${evento.timestamp}|${evento.acao}|${evento.hash}`;
+}
+
+type EventFeedValue = {
+  eventos: EventoCustodia[];
+  loading: boolean;
+};
+
+const EventFeedContext = createContext<EventFeedValue | null>(null);
+
+export function EventFeedProvider({ children }: { children: ReactNode }) {
+  const [eventos, setEventos] = useState<EventoCustodia[]>([]);
+  const [loading, setLoading] = useState(true);
+  const knownKeys = useRef<Set<string> | null>(null);
+  const inFlight = useRef(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function poll() {
+      if (inFlight.current || cancelled) return;
+      inFlight.current = true;
+      try {
+        const next = await listarEventos();
+        if (cancelled) return;
+
+        if (knownKeys.current === null) {
+          knownKeys.current = new Set(next.map(eventKey));
+          setEventos(next);
+          setLoading(false);
+          return;
+        }
+
+        const fresh = next.filter(
+          (evento) => !knownKeys.current!.has(eventKey(evento))
+        );
+        for (const evento of fresh) {
+          knownKeys.current.add(eventKey(evento));
+          notifications.show({
+            title: "Novo evento de custódia",
+            message: `${evento.acao} · ${evento.docId}`,
+            color: "teal",
+            autoClose: 3500,
+          });
+        }
+
+        setEventos(next);
+        setLoading(false);
+      } catch {
+        if (!cancelled) setLoading(false);
+      } finally {
+        inFlight.current = false;
+      }
+    }
+
+    void poll();
+    const id = window.setInterval(() => {
+      void poll();
+    }, POLL_MS);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, []);
+
+  const value = useMemo(() => ({ eventos, loading }), [eventos, loading]);
+
+  return (
+    <EventFeedContext.Provider value={value}>{children}</EventFeedContext.Provider>
+  );
+}
+
+export function useEventFeed(): EventFeedValue {
+  const ctx = useContext(EventFeedContext);
+  if (!ctx) {
+    throw new Error("useEventFeed must be used within EventFeedProvider");
+  }
+  return ctx;
+}
