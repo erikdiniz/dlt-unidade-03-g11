@@ -48,7 +48,7 @@ flowchart TB
     %% --- FLUXOS DE COMUNICACAO ---
     
     %% Fluxo de Registro
-    PJE -->|"1. POST /api/v1/documentos<br/>(PDF + ID Processo)"| HASH_ENG
+    PJE -->|"1. POST /api/documentos<br/>(PDF + ID Processo)"| HASH_ENG
     RELAYER -->|"2. registrarDocumento(hash, idProcesso)<br/>Via HTTPS / JSON-RPC"| SC
 
     %% Fluxo de Consulta
