@@ -128,7 +128,7 @@ export function VerifyPage() {
                   Processo · {result.documento.idProcesso}
                 </Text>
                 <Text size="sm" c="dimmed">
-                  Status · {result.documento.status} · {result.documento.tipo}
+                  Status · {result.documento.status}
                 </Text>
                 <Text size="sm" c="dimmed">
                   Hash registro

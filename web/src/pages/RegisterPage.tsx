@@ -2,7 +2,6 @@ import {
   Alert,
   Button,
   Paper,
-  Select,
   Stack,
   Text,
   TextInput,
@@ -12,13 +11,12 @@ import { IconFileUpload } from "@tabler/icons-react";
 import { useState, type FormEvent } from "react";
 import { FileDropzone } from "../components/FileDropzone";
 import { sha256File } from "../lib/sha256";
-import type { Documento, TipoArtefato } from "../lib/types";
+import type { Documento } from "../lib/types";
 import { registrarDocumento } from "../mocks/api";
 
 export function RegisterPage() {
   const [file, setFile] = useState<File | null>(null);
   const [idProcesso, setIdProcesso] = useState("");
-  const [tipo, setTipo] = useState<TipoArtefato>("ProvaDigital");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [documento, setDocumento] = useState<Documento | null>(null);
@@ -37,7 +35,6 @@ export function RegisterPage() {
       const doc = await registrarDocumento({
         hash,
         idProcesso: idProcesso.trim(),
-        tipo,
       });
       setDocumento(doc);
     } catch (err) {
@@ -74,21 +71,6 @@ export function RegisterPage() {
             required
           />
 
-          <Select
-            label="Tipo de artefato"
-            value={tipo}
-            onChange={(value) => {
-              if (value === "ProvaDigital" || value === "DecisaoJudicial") {
-                setTipo(value);
-              }
-            }}
-            data={[
-              { value: "ProvaDigital", label: "Prova digital" },
-              { value: "DecisaoJudicial", label: "Decisão judicial" },
-            ]}
-            allowDeselect={false}
-          />
-
           <FileDropzone file={file} onChange={setFile} />
 
           {error ? (
@@ -121,7 +103,7 @@ export function RegisterPage() {
               Doc id · {documento.id}
             </Text>
             <Text size="sm" c="dimmed">
-              Processo · {documento.idProcesso} · {documento.tipo}
+              Processo · {documento.idProcesso}
             </Text>
             <Text size="sm" c="dimmed">
               Hash

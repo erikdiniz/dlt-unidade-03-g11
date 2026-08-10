@@ -8,7 +8,6 @@
 {
   hash: string;        // "0x" + 64 hex SHA-256
   idProcesso: string;
-  tipo: "DecisaoJudicial" | "ProvaDigital";
 }
 ```
 
@@ -19,7 +18,6 @@
   id: string;
   hash: string;
   idProcesso: string;
-  tipo: "DecisaoJudicial" | "ProvaDigital";
   status: "PUBLICADO" | "RETIFICADO" | "ARQUIVADO";
   registrador: string;
   timestamp: number;   // epoch ms
@@ -49,7 +47,6 @@
     id: string;
     hash: string;
     idProcesso: string;
-    tipo: "DecisaoJudicial" | "ProvaDigital";
     status: "PUBLICADO" | "RETIFICADO" | "ARQUIVADO";
     registrador: string;
     timestamp: number;
