@@ -1,0 +1,26 @@
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(15, 168, 146, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(56, 98, 140, 0.22), transparent 50%),
+    #0b1118;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.mono {
+  font-family: var(--mantine-font-family-monospace);
+  word-break: break-all;
+}
