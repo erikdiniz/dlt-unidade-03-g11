@@ -10,7 +10,6 @@ export function seedState(): StoreState {
         id: docId,
         hash: SAMPLE_HASH,
         idProcesso: "1234567-89.2024.8.15.0001",
-        tipo: "DecisaoJudicial",
         status: "PUBLICADO",
         registrador: "0xSeedRegistrar",
         timestamp: Date.UTC(2024, 0, 15, 12, 0, 0),

@@ -17,7 +17,6 @@ describe("mock api", () => {
     const doc = await registrarDocumento({
       hash: "0x" + "11".repeat(32),
       idProcesso: "0000000-00.0000.0.00.0001",
-      tipo: "ProvaDigital",
     });
     expect(doc.status).toBe("PUBLICADO");
 
@@ -31,13 +30,11 @@ describe("mock api", () => {
     await registrarDocumento({
       hash,
       idProcesso: "proc-a",
-      tipo: "DecisaoJudicial",
     });
     await expect(
       registrarDocumento({
         hash,
         idProcesso: "proc-b",
-        tipo: "DecisaoJudicial",
       })
     ).rejects.toThrow(/hash já registrado/i);
   });
@@ -51,7 +48,6 @@ describe("mock api", () => {
     await registrarDocumento({
       hash: "0x" + "44".repeat(32),
       idProcesso: "proc-x",
-      tipo: "ProvaDigital",
     });
     const result = await verificarContraProcesso({
       hash: "0x" + "55".repeat(32),
@@ -67,7 +63,6 @@ describe("mock api", () => {
     await registrarDocumento({
       hash: "0x" + "66".repeat(32),
       idProcesso: "proc-y",
-      tipo: "ProvaDigital",
     });
     const eventos = await listarEventos();
     expect(eventos.some((e) => e.acao === "registro")).toBe(true);

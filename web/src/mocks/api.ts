@@ -2,7 +2,6 @@ import type {
   Documento,
   EventoCustodia,
   AlertaDivergencia,
-  TipoArtefato,
   VerifyResult,
 } from "../lib/types";
 import { getStore, replaceStore } from "./store";
@@ -20,7 +19,6 @@ function docIdFor(hash: string, idProcesso: string): string {
 export async function registrarDocumento(input: {
   hash: string;
   idProcesso: string;
-  tipo: TipoArtefato;
 }): Promise<Documento> {
   await delay();
   const store = getStore();
@@ -33,7 +31,6 @@ export async function registrarDocumento(input: {
     id,
     hash: input.hash,
     idProcesso: input.idProcesso,
-    tipo: input.tipo,
     status: "PUBLICADO",
     registrador: "0xMockRegistrar",
     timestamp: now,
