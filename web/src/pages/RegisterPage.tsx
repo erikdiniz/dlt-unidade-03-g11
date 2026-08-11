@@ -1,24 +1,23 @@
 import {
   Alert,
+  Badge,
   Button,
   Paper,
-  Select,
   Stack,
   Text,
   TextInput,
   Title,
 } from "@mantine/core";
-import { IconFileUpload } from "@tabler/icons-react";
+import { IconFileUpload, IconShieldLock } from "@tabler/icons-react";
 import { useState, type FormEvent } from "react";
 import { FileDropzone } from "../components/FileDropzone";
 import { sha256File } from "../lib/sha256";
-import type { Documento, TipoArtefato } from "../lib/types";
-import { registrarDocumento } from "../mocks/api";
+import type { Documento } from "../lib/types";
+import { registrarDocumento } from "../api";
 
 export function RegisterPage() {
   const [file, setFile] = useState<File | null>(null);
   const [idProcesso, setIdProcesso] = useState("");
-  const [tipo, setTipo] = useState<TipoArtefato>("ProvaDigital");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [documento, setDocumento] = useState<Documento | null>(null);
@@ -37,7 +36,6 @@ export function RegisterPage() {
       const doc = await registrarDocumento({
         hash,
         idProcesso: idProcesso.trim(),
-        tipo,
       });
       setDocumento(doc);
     } catch (err) {
@@ -50,10 +48,18 @@ export function RegisterPage() {
   return (
     <Stack gap="lg">
       <div>
+        <Badge
+          size="lg"
+          variant="light"
+          color="orange"
+          leftSection={<IconShieldLock size={14} />}
+          mb="sm"
+        >
+          Admin
+        </Badge>
         <Title order={2}>Registrar documento</Title>
         <Text c="dimmed" mt={6}>
-          Simula a juntada/assinatura no PJe/SEI: calcula o hash e grava no store
-          mock.
+          Calcula o hash SHA-256 do PDF e registra na blockchain via API.
         </Text>
       </div>
 
@@ -72,21 +78,6 @@ export function RegisterPage() {
             value={idProcesso}
             onChange={(e) => setIdProcesso(e.currentTarget.value)}
             required
-          />
-
-          <Select
-            label="Tipo de artefato"
-            value={tipo}
-            onChange={(value) => {
-              if (value === "ProvaDigital" || value === "DecisaoJudicial") {
-                setTipo(value);
-              }
-            }}
-            data={[
-              { value: "ProvaDigital", label: "Prova digital" },
-              { value: "DecisaoJudicial", label: "Decisão judicial" },
-            ]}
-            allowDeselect={false}
           />
 
           <FileDropzone file={file} onChange={setFile} />
@@ -118,13 +109,10 @@ export function RegisterPage() {
           <Stack gap="sm">
             <Title order={4}>Registrado com sucesso</Title>
             <Text size="sm" c="dimmed">
-              Doc id · {documento.id}
+              Processo · {documento.idProcesso}
             </Text>
             <Text size="sm" c="dimmed">
-              Processo · {documento.idProcesso} · {documento.tipo}
-            </Text>
-            <Text size="sm" c="dimmed">
-              Hash
+              Hash arquivo
               <Text className="mono" span display="block" c="gray.2" mt={4}>
                 {documento.hash}
               </Text>

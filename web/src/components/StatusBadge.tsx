@@ -1,7 +1,7 @@
 import { Badge } from "@mantine/core";
-import type { VerifyOutcome } from "../lib/types";
+import type { StatusDocumento, VerifyOutcome } from "../lib/types";
 
-const config: Record<
+const outcomeConfig: Record<
   VerifyOutcome,
   { label: string; color: string }
 > = {
@@ -10,14 +10,36 @@ const config: Record<
   nao_encontrado: { label: "Não encontrado", color: "gray" },
 };
 
-type Props = {
+const documentStatusConfig: Record<
+  StatusDocumento,
+  { label: string; color: string }
+> = {
+  PUBLICADO: { label: "Publicado", color: "teal" },
+  RETIFICADO: { label: "Retificado", color: "yellow" },
+  ARQUIVADO: { label: "Arquivado", color: "red" },
+};
+
+type OutcomeProps = {
   outcome: VerifyOutcome;
 };
 
-export function StatusBadge({ outcome }: Props) {
-  const item = config[outcome];
+export function StatusBadge({ outcome }: OutcomeProps) {
+  const item = outcomeConfig[outcome];
   return (
     <Badge size="lg" variant="light" color={item.color} radius="sm">
+      {item.label}
+    </Badge>
+  );
+}
+
+type DocumentStatusProps = {
+  status: StatusDocumento;
+};
+
+export function DocumentStatusBadge({ status }: DocumentStatusProps) {
+  const item = documentStatusConfig[status];
+  return (
+    <Badge size="lg" variant="filled" color={item.color} radius="sm">
       {item.label}
     </Badge>
   );
