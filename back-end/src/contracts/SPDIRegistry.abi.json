@@ -1,0 +1,126 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "REGISTRAR_ROLE",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "registrarDocumento",
+    "inputs": [
+      { "name": "hashDocumento", "type": "bytes32" },
+      { "name": "idProcesso", "type": "string" }
+    ],
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "retificarDocumento",
+    "inputs": [
+      { "name": "hashAntigo", "type": "bytes32" },
+      { "name": "hashNovo", "type": "bytes32" },
+      { "name": "motivo", "type": "string" }
+    ],
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "alterarStatus",
+    "inputs": [
+      { "name": "hashDocumento", "type": "bytes32" },
+      { "name": "novoStatus", "type": "uint8" }
+    ],
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "verificarDocumento",
+    "inputs": [{ "name": "hashDocumento", "type": "bytes32" }],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "components": [
+          { "name": "hashDocumento", "type": "bytes32" },
+          { "name": "idProcesso", "type": "string" },
+          { "name": "timestamp", "type": "uint256" },
+          { "name": "registrador", "type": "address" },
+          { "name": "status", "type": "uint8" },
+          { "name": "hashSubstituto", "type": "bytes32" }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "obterRetificacao",
+    "inputs": [{ "name": "hashNovo", "type": "bytes32" }],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "components": [
+          { "name": "hashAntigo", "type": "bytes32" },
+          { "name": "hashNovo", "type": "bytes32" },
+          { "name": "motivo", "type": "string" },
+          { "name": "timestamp", "type": "uint256" },
+          { "name": "autor", "type": "address" }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "existeDocumento",
+    "inputs": [{ "name": "hashDocumento", "type": "bytes32" }],
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "event",
+    "name": "DocumentoRegistrado",
+    "inputs": [
+      { "name": "hashDocumento", "type": "bytes32", "indexed": true },
+      { "name": "idProcesso", "type": "string", "indexed": false },
+      { "name": "registrador", "type": "address", "indexed": true },
+      { "name": "timestamp", "type": "uint256", "indexed": false }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "StatusAtualizado",
+    "inputs": [
+      { "name": "hashDocumento", "type": "bytes32", "indexed": true },
+      { "name": "novoStatus", "type": "uint8", "indexed": false },
+      { "name": "timestamp", "type": "uint256", "indexed": false }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "DocumentoRetificado",
+    "inputs": [
+      { "name": "hashAntigo", "type": "bytes32", "indexed": true },
+      { "name": "hashNovo", "type": "bytes32", "indexed": true },
+      { "name": "motivo", "type": "string", "indexed": false },
+      { "name": "autor", "type": "address", "indexed": true }
+    ],
+    "anonymous": false
+  },
+  { "type": "error", "name": "HashInvalido", "inputs": [] },
+  { "type": "error", "name": "DocumentoJaExiste", "inputs": [] },
+  { "type": "error", "name": "DocumentoNaoEncontrado", "inputs": [] }
+]
