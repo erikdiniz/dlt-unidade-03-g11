@@ -5,7 +5,7 @@ export type Documento = {
   id: string;
   hash: string;
   idProcesso: string;
-  tipo: TipoArtefato;
+  tipo?: TipoArtefato;
   status: StatusDocumento;
   registrador: string;
   timestamp: number;
