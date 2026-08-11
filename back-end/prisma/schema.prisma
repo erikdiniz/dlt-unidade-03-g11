@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Documento {
+  id             String   @id // usamos o próprio hash (0x...) como id
+  hash           String   @unique
+  idProcesso     String
+  status         String // "PUBLICADO" | "RETIFICADO" | "ARQUIVADO"
+  registrador    String
+  timestamp      BigInt // epoch ms
+  versao         Int      @default(1)
+  hashSubstituto String? // preenchido quando o documento é retificado
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Espelha os eventos emitidos pelo contrato, para a rota GET /api/eventos
+model Evento {
+  id        Int      @id @default(autoincrement())
+  docId     String
+  hash      String
+  acao      String // "registro" | "retificacao" | "arquivamento"
+  autor     String
+  timestamp BigInt
+
+  createdAt DateTime @default(now())
+}
+
+// Divergências encontradas em POST /api/verificacoes
+model Alerta {
+  id             String   @id @default(uuid())
+  idProcesso     String
+  hashArquivo    String
+  hashRegistrado String
+  timestamp      BigInt
+
+  createdAt DateTime @default(now())
+}
