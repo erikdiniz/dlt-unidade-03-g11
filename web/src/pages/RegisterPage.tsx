@@ -1,5 +1,6 @@
 import {
   Alert,
+  Badge,
   Button,
   Paper,
   Stack,
@@ -7,12 +8,12 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
-import { IconFileUpload } from "@tabler/icons-react";
+import { IconFileUpload, IconShieldLock } from "@tabler/icons-react";
 import { useState, type FormEvent } from "react";
 import { FileDropzone } from "../components/FileDropzone";
 import { sha256File } from "../lib/sha256";
 import type { Documento } from "../lib/types";
-import { registrarDocumento } from "../mocks/api";
+import { registrarDocumento } from "../api";
 
 export function RegisterPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -47,10 +48,18 @@ export function RegisterPage() {
   return (
     <Stack gap="lg">
       <div>
+        <Badge
+          size="lg"
+          variant="light"
+          color="orange"
+          leftSection={<IconShieldLock size={14} />}
+          mb="sm"
+        >
+          Admin
+        </Badge>
         <Title order={2}>Registrar documento</Title>
         <Text c="dimmed" mt={6}>
-          Simula a juntada/assinatura no PJe/SEI: calcula o hash e grava no store
-          mock.
+          Calcula o hash SHA-256 do PDF e registra na blockchain via API.
         </Text>
       </div>
 
@@ -100,13 +109,10 @@ export function RegisterPage() {
           <Stack gap="sm">
             <Title order={4}>Registrado com sucesso</Title>
             <Text size="sm" c="dimmed">
-              Doc id · {documento.id}
-            </Text>
-            <Text size="sm" c="dimmed">
               Processo · {documento.idProcesso}
             </Text>
             <Text size="sm" c="dimmed">
-              Hash
+              Hash arquivo
               <Text className="mono" span display="block" c="gray.2" mt={4}>
                 {documento.hash}
               </Text>

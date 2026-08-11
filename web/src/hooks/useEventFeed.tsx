@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import type { EventoCustodia } from "../lib/types";
-import { listarEventos } from "../mocks/api";
+import { listarEventos } from "../api";
 
 const POLL_MS = 500;
 
@@ -54,9 +54,9 @@ export function EventFeedProvider({ children }: { children: ReactNode }) {
           knownKeys.current.add(eventKey(evento));
           notifications.show({
             title: "Novo evento de custódia",
-            message: `${evento.acao} · ${evento.docId}`,
+            message: `${evento.acao} · ${evento.hash.slice(0, 10)}…`,
             color: "teal",
-            autoClose: 3500,
+            autoClose: 10000,
           });
         }
 

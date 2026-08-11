@@ -1,9 +1,11 @@
 export type StatusDocumento = "PUBLICADO" | "RETIFICADO" | "ARQUIVADO";
+export type TipoArtefato = "DecisaoJudicial" | "ProvaDigital";
 
 export type Documento = {
   id: string;
   hash: string;
   idProcesso: string;
+  tipo?: TipoArtefato;
   status: StatusDocumento;
   registrador: string;
   timestamp: number;

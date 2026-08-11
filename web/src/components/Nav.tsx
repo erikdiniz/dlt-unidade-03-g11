@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 const links = [
   { to: "/verificar", label: "Verificar" },
   { to: "/registrar", label: "Registrar" },
+  { to: "/gerenciar", label: "Gerenciar" },
   { to: "/auditoria", label: "Auditoria" },
 ];
 
@@ -15,7 +16,7 @@ export function Nav() {
           SPDI
         </Title>
         <Badge variant="light" color="tealAccent" size="sm">
-          mock
+          API
         </Badge>
       </Group>
       <Group gap="xs">
