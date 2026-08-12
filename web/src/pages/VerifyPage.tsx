@@ -98,7 +98,9 @@ export function VerifyPage() {
         >
           <Stack gap="sm">
             <Group gap="sm" wrap="wrap">
-              <StatusBadge outcome={result.outcome} />
+              {result.outcome === "nao_encontrado" ? (
+                <StatusBadge outcome={result.outcome} />
+              ) : null}
               {result.documento ? (
                 <DocumentStatusBadge status={result.documento.status} />
               ) : null}

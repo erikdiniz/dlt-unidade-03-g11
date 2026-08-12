@@ -104,3 +104,28 @@ export async function alterarStatusDocumento(input: {
   );
   return toDocumento(doc);
 }
+
+export type AuthRole = "admin" | "guest";
+
+export async function login(input: {
+  email: string;
+  password: string;
+}): Promise<{ role: "admin" }> {
+  return apiRequest<{ role: "admin" }>("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify({
+      email: input.email,
+      password: input.password,
+    }),
+  });
+}
+
+export async function logout(): Promise<void> {
+  await apiRequest<{ ok: boolean }>("/api/auth/logout", {
+    method: "POST",
+  });
+}
+
+export async function getMe(): Promise<{ role: AuthRole }> {
+  return apiRequest<{ role: AuthRole }>("/api/auth/me");
+}

@@ -3,6 +3,7 @@ import {
   alterarStatusDocumento,
   listarAlertas,
   listarEventos,
+  login,
   registrarDocumento,
   retificarDocumento,
   verificarContraProcesso,
@@ -185,5 +186,34 @@ describe("api client", () => {
     const alertas = await listarAlertas();
     expect(eventos[0].acao).toBe("registro");
     expect(alertas).toHaveLength(1);
+  });
+
+  it("sends credentials on requests", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse([]));
+    await listarEventos();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://localhost:3000/api/eventos",
+      expect.objectContaining({ credentials: "include" })
+    );
+  });
+
+  it("logs in via POST /api/auth/login", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse({ role: "admin" }));
+    const result = await login({
+      email: "admin@spdi.local",
+      password: "admin123",
+    });
+    expect(result.role).toBe("admin");
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://localhost:3000/api/auth/login",
+      expect.objectContaining({
+        method: "POST",
+        credentials: "include",
+        body: JSON.stringify({
+          email: "admin@spdi.local",
+          password: "admin123",
+        }),
+      })
+    );
   });
 });
