@@ -19,7 +19,7 @@ const explanations: Record<VerifyResult["outcome"], string> = {
   integro:
     "O hash do arquivo corresponde a um documento registrado na blockchain.",
   divergente:
-    "O processo existe, mas o hash do arquivo enviado é diferente do registrado. Um alerta foi gravado na auditoria.",
+    "O processo existe, mas o hash do arquivo enviado é diferente do registrado.",
   nao_encontrado:
     "Nenhum documento correspondente foi encontrado no registro.",
 };
@@ -98,7 +98,7 @@ export function VerifyPage() {
         >
           <Stack gap="sm">
             <Group gap="sm" wrap="wrap">
-              {result.outcome === "nao_encontrado" ? (
+              {result.outcome !== "integro" ? (
                 <StatusBadge outcome={result.outcome} />
               ) : null}
               {result.documento ? (

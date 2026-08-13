@@ -1,4 +1,5 @@
-import { Paper, Stack, Table, Text, Title } from "@mantine/core";
+import { Badge, Paper, Stack, Table, Text, Title } from "@mantine/core";
+import { IconShieldLock } from "@tabler/icons-react";
 import { useEventFeed } from "../hooks/useEventFeed";
 
 function formatTs(ts: number): string {
@@ -11,6 +12,15 @@ export function AuditPage() {
   return (
     <Stack gap="lg">
       <div>
+        <Badge
+          size="lg"
+          variant="light"
+          color="orange"
+          leftSection={<IconShieldLock size={14} />}
+          mb="sm"
+        >
+          Admin
+        </Badge>
         <Title order={2}>Auditoria</Title>
         <Text c="dimmed" mt={6}>
           Eventos de custódia atualizam a cada 0,5s via API; novos eventos

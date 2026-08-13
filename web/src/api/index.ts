@@ -1,5 +1,4 @@
 import type {
-  AlertaDivergencia,
   Documento,
   EventoCustodia,
   StatusDocumento,
@@ -65,10 +64,6 @@ export async function verificarContraProcesso(input: {
 
 export async function listarEventos(): Promise<EventoCustodia[]> {
   return apiRequest<EventoCustodia[]>("/api/eventos");
-}
-
-export async function listarAlertas(): Promise<AlertaDivergencia[]> {
-  return apiRequest<AlertaDivergencia[]>("/api/alertas");
 }
 
 export async function retificarDocumento(input: {
