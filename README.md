@@ -8,63 +8,26 @@ Pré-requisitos: **Node.js** `v18+` e **npm** `v9+`. Três terminais (nó Hardha
 
 ## Como executar
 
-### Blockchain
+### Infra
 
 ```bash
-cd blockchain
+cd infra
+docker compose --profile blockchain up -d
+docker compose logs -f rpcnode # Ver logs apenas do nó RPC (ponto de entrada das requisições)
+docker compose --profile blockchain down # Parar e remover os containers (preserva os blocos e dados gravados)
+docker compose --profile blockchain down -v # Reset total (remove containers e limpa os dados da blockchain/volumes)
+```
+
+### Smart contract
+
+```bash
+cd smart-contract
 npm install
 npx hardhat compile
-```
-
-`npm install` instala Hardhat, OpenZeppelin, TypeChain e as bibliotecas de teste. `npx hardhat compile` gera as ABIs, bytecodes e as tipagens TypeScript via TypeChain.
-
-Rode a suíte de testes unitários (registro, retificação, alteração de status, eventos e controle de acesso):
-
-```bash
-npx hardhat test
-```
-
-O nó local sobe em `http://127.0.0.1:8545` com 20 contas pré-financiadas. Mantenha esse terminal aberto.
-
-```bash
-npx hardhat node
-```
-
-Em **outro terminal**, o deploy. Copie o endereço impresso para `CONTRACT_ADDRESS` no `.env` do back-end.
-
-```bash
-cd blockchain
 npx hardhat run scripts/deploy.ts --network localhost
 ```
 
 ### Back-end
-
-Crie `back-end/.env` (ajuste `CONTRACT_ADDRESS` após o deploy):
-
-```env
-RPC_URL=http://127.0.0.1:8545/
-BACKEND_PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
-CONTRACT_ADDRESS=0x5FbDB2315678afecb367f032d93F642f64180aa3
-DATABASE_URL="file:./dev.db"
-PORT=3000
-ADMIN_EMAIL=admin@gmail.com
-ADMIN_PASSWORD=admin123
-JWT_SECRET=altere-este-segredo
-CORS_ORIGIN=http://localhost:5173,http://127.0.0.1:5173
-```
-
-`BACKEND_PRIVATE_KEY` é a conta #0 do Hardhat (já recebe `REGISTRAR_ROLE` no deploy). Só use no ambiente local.
-
-| Variável | Função |
-| --- | --- |
-| `RPC_URL` | RPC do nó Hardhat |
-| `BACKEND_PRIVATE_KEY` | Carteira com `REGISTRAR_ROLE` |
-| `CONTRACT_ADDRESS` | Endereço após o deploy |
-| `DATABASE_URL` | SQLite (`file:./dev.db`) |
-| `PORT` | API (padrão `3000`) |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Login do portal |
-| `JWT_SECRET` | Assinatura do cookie de sessão |
-| `CORS_ORIGIN` | Origens do front-end |
 
 ```bash
 cd back-end
@@ -92,7 +55,12 @@ Abra a URL do Vite (em geral `http://localhost:5173`). Login admin: `ADMIN_EMAIL
 
 ```text
 lab4/
-├── blockchain/                  # Smart contract SPDIRegistry
+├── infra/                           # Rede privada Hyperledger Besu & Block Explorer
+│   ├── nodes/                       # Configurações e dados dos validadores e nó RPC
+│   ├── docker-compose.yml           # Containers do Besu (consenso QBFT) e Explorer
+│   └── README.md                    # Instruções da rede, logs e solução de problemas
+│
+├── smart-contract/                 # Smart contract SPDIRegistry
 │   ├── contracts/SPDI.sol       # Contrato (registro, verificação, retificação, status)
 │   ├── scripts/deploy.ts        # Deploy na rede local
 │   ├── test/SPDIRegistry.test.ts # Suíte de testes automatizados
@@ -120,7 +88,7 @@ lab4/
 
 ## Módulos
 
-### Blockchain — `SPDIRegistry`
+### Smart contract — `SPDIRegistry`
 
 Módulo de *Smart Contract* desenvolvido para a gestão de integridade, imutabilidade e rastreabilidade de documentos em rede DLT/Blockchain (Ethereum/Hardhat). O contrato inteligente `SPDIRegistry` provê suporte a registro de hash atrelado a ID de processo, verificação pública, retificação encadeada de versões e alteração de status.
 
@@ -173,3 +141,16 @@ Interface para registrar PDFs (hash SHA-256 no navegador), verificar integridade
 * **Tabler Icons**: ícones.
 * **Vitest** + **Testing Library**: testes.
 * **Oxlint**: lint.
+
+### Infraestrutura — Rede Blockchain
+
+Módulo responsável pelo provisionamento e orquestração da rede blockchain privada baseada em **Hyperledger Besu**. Mantém a infraestrutura resiliente com nós validadores em consenso QBFT (*Quorum Byzantine Fault Tolerant*), um nó de acesso RPC exposto para a API do back-end e um explorador de blocos (*Block Explorer*) para acompanhamento visual da rede.
+
+**Tecnologias utilizadas**
+
+* **Hyperledger Besu**: cliente Ethereum voltado para redes corporativas e privadas.
+* **Consenso QBFT**: algoritmo de consenso tolerante a falhas bizantinas para validação rápida de blocos.
+* **Docker & Docker Compose**: conteinerização e orquestração dos nós da rede (`rpcnode`, validadores) e do explorador.
+* **Block Explorer**: interface web para auditoria visual de transações, blocos e contratos.
+
+---
