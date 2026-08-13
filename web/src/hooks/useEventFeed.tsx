@@ -48,8 +48,22 @@ export function EventFeedProvider({ children }: { children: ReactNode }) {
       if (inFlight.current || cancelled) return;
       inFlight.current = true;
       try {
-        const next = await listarEventos();
+        const fetched = await listarEventos();
         if (cancelled) return;
+
+        const counts = new Map<string, number>();
+        for (const evento of fetched) {
+          const key = `${evento.acao}|${evento.hash}`;
+          counts.set(key, (counts.get(key) ?? 0) + 1);
+        }
+        const kept = new Set<string>();
+        const next = fetched.filter((evento) => {
+          const key = `${evento.acao}|${evento.hash}`;
+          if ((counts.get(key) ?? 0) <= 2) return true;
+          if (kept.has(key)) return false;
+          kept.add(key);
+          return true;
+        });
 
         if (knownKeys.current === null) {
           knownKeys.current = new Set(next.map(eventKey));

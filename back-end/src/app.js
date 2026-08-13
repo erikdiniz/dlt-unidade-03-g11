@@ -5,7 +5,6 @@ const cookieParser = require("cookie-parser");
 const documentosRouter = require("./routes/documentos");
 const verificacoesRouter = require("./routes/verificacoes");
 const eventosRouter = require("./routes/eventos");
-const alertasRouter = require("./routes/alertas");
 const authRouter = require("./routes/auth");
 const requireAdmin = require("./middleware/requireAdmin");
 
@@ -26,7 +25,6 @@ app.use("/api/auth", authRouter);
 app.use("/api/verificacoes", verificacoesRouter);
 app.use("/api/documentos", requireAdmin, documentosRouter);
 app.use("/api/eventos", requireAdmin, eventosRouter);
-app.use("/api/alertas", requireAdmin, alertasRouter);
 
 app.get("/health", (req, res) => res.json({ status: "ok" }));
 

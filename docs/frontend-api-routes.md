@@ -55,13 +55,6 @@
     timestamp: number;
     versao: number;
   };
-  alerta?: {
-    id: string;
-    idProcesso: string;
-    hashArquivo: string;
-    hashRegistrado: string;
-    timestamp: number;
-  };
 }
 ```
 
@@ -79,24 +72,6 @@ Array<{
   hash: string;
   acao: "registro" | "retificacao" | "arquivamento";
   autor: string;
-  timestamp: number;
-}>
-```
-
----
-
-### `GET /api/alertas`
-
-**Recebe** — nenhum body
-
-**Retorna** `200`
-
-```ts
-Array<{
-  id: string;
-  idProcesso: string;
-  hashArquivo: string;
-  hashRegistrado: string;
   timestamp: number;
 }>
 ```

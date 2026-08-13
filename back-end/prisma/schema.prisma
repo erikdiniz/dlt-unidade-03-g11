@@ -32,14 +32,3 @@ model Evento {
 
   createdAt DateTime @default(now())
 }
-
-// Divergências encontradas em POST /api/verificacoes
-model Alerta {
-  id             String   @id @default(uuid())
-  idProcesso     String
-  hashArquivo    String
-  hashRegistrado String
-  timestamp      BigInt
-
-  createdAt DateTime @default(now())
-}

@@ -80,24 +80,9 @@ async function verificarDocumento({ hash, idProcesso }) {
     });
 
     if (doProcesso) {
-      const alerta = await prisma.alerta.create({
-        data: {
-          idProcesso,
-          hashArquivo: hash,
-          hashRegistrado: doProcesso.hash,
-          timestamp: BigInt(Date.now()),
-        },
-      });
-
       return {
         outcome: "divergente",
-        alerta: {
-          id: alerta.id,
-          idProcesso: alerta.idProcesso,
-          hashArquivo: alerta.hashArquivo,
-          hashRegistrado: alerta.hashRegistrado,
-          timestamp: Number(alerta.timestamp),
-        },
+        documento: toApiDocumento(doProcesso),
       };
     }
   }
