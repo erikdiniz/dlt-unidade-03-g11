@@ -1,5 +1,4 @@
 import type {
-  AlertaDivergencia,
   Documento,
   EventoCustodia,
   StatusDocumento,
@@ -67,10 +66,6 @@ export async function listarEventos(): Promise<EventoCustodia[]> {
   return apiRequest<EventoCustodia[]>("/api/eventos");
 }
 
-export async function listarAlertas(): Promise<AlertaDivergencia[]> {
-  return apiRequest<AlertaDivergencia[]>("/api/alertas");
-}
-
 export async function retificarDocumento(input: {
   hashAntigo: string;
   hashNovo: string;
@@ -103,4 +98,29 @@ export async function alterarStatusDocumento(input: {
     }
   );
   return toDocumento(doc);
+}
+
+export type AuthRole = "admin" | "guest";
+
+export async function login(input: {
+  email: string;
+  password: string;
+}): Promise<{ role: "admin" }> {
+  return apiRequest<{ role: "admin" }>("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify({
+      email: input.email,
+      password: input.password,
+    }),
+  });
+}
+
+export async function logout(): Promise<void> {
+  await apiRequest<{ ok: boolean }>("/api/auth/logout", {
+    method: "POST",
+  });
+}
+
+export async function getMe(): Promise<{ role: AuthRole }> {
+  return apiRequest<{ role: AuthRole }>("/api/auth/me");
 }

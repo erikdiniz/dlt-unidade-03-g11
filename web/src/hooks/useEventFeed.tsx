@@ -8,8 +8,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { EventoCustodia } from "../lib/types";
 import { listarEventos } from "../api";
+import { useAuth } from "../auth/AuthContext";
+import type { EventoCustodia } from "../lib/types";
 
 const POLL_MS = 500;
 
@@ -25,20 +26,44 @@ type EventFeedValue = {
 const EventFeedContext = createContext<EventFeedValue | null>(null);
 
 export function EventFeedProvider({ children }: { children: ReactNode }) {
+  const { role, loading: authLoading } = useAuth();
   const [eventos, setEventos] = useState<EventoCustodia[]>([]);
   const [loading, setLoading] = useState(true);
   const knownKeys = useRef<Set<string> | null>(null);
   const inFlight = useRef(false);
 
   useEffect(() => {
+    if (authLoading) return;
+
+    if (role !== "admin") {
+      knownKeys.current = null;
+      setEventos([]);
+      setLoading(false);
+      return;
+    }
+
     let cancelled = false;
 
     async function poll() {
       if (inFlight.current || cancelled) return;
       inFlight.current = true;
       try {
-        const next = await listarEventos();
+        const fetched = await listarEventos();
         if (cancelled) return;
+
+        const counts = new Map<string, number>();
+        for (const evento of fetched) {
+          const key = `${evento.acao}|${evento.hash}`;
+          counts.set(key, (counts.get(key) ?? 0) + 1);
+        }
+        const kept = new Set<string>();
+        const next = fetched.filter((evento) => {
+          const key = `${evento.acao}|${evento.hash}`;
+          if ((counts.get(key) ?? 0) <= 2) return true;
+          if (kept.has(key)) return false;
+          kept.add(key);
+          return true;
+        });
 
         if (knownKeys.current === null) {
           knownKeys.current = new Set(next.map(eventKey));
@@ -78,7 +103,7 @@ export function EventFeedProvider({ children }: { children: ReactNode }) {
       cancelled = true;
       window.clearInterval(id);
     };
-  }, []);
+  }, [role, authLoading]);
 
   const value = useMemo(() => ({ eventos, loading }), [eventos, loading]);
 

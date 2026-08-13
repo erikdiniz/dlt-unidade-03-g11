@@ -20,18 +20,9 @@ export type EventoCustodia = {
   timestamp: number;
 };
 
-export type AlertaDivergencia = {
-  id: string;
-  idProcesso: string;
-  hashArquivo: string;
-  hashRegistrado: string;
-  timestamp: number;
-};
-
 export type VerifyOutcome = "integro" | "divergente" | "nao_encontrado";
 
 export type VerifyResult = {
   outcome: VerifyOutcome;
   documento?: Documento;
-  alerta?: AlertaDivergencia;
 };
