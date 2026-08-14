@@ -17,22 +17,29 @@ async function registrarEvento({ docId, hash, acao, autor, timestampMs }) {
  * entram no banco com tipo "DESCONHECIDO" até alguém corrigir manualmente.
  */
 function iniciarIndexador() {
-  contract.on("DocumentoRegistrado", async (hashDocumento, idProcesso, registrador, timestamp, event) => {
+    contract.on("DocumentoRegistrado", async (hashDocumento, idProcesso, registrador, timestamp, event) => {
     const timestampMs = Number(timestamp) * 1000;
 
-    const jaExiste = await prisma.documento.findUnique({ where: { id: hashDocumento } });
-    if (!jaExiste) {
-      await prisma.documento.create({
-        data: {
-          id: hashDocumento,
-          hash: hashDocumento,
-          idProcesso,
-          status: "PUBLICADO",
-          registrador,
-          timestamp: BigInt(timestampMs),
-          versao: 1,
-        },
-      });
+    await prisma.documento.upsert({
+      where: { hash: hashDocumento },
+      update: {
+        idProcesso,
+        status: "PUBLICADO",
+        registrador,
+        timestamp: BigInt(timestampMs),
+      },
+      create: {
+        id: hashDocumento,
+        hash: hashDocumento,
+        idProcesso,
+        status: "PUBLICADO",
+        registrador,
+        timestamp: BigInt(timestampMs),
+        versao: 1,
+      },
+    });
+
+    try {
       await registrarEvento({
         docId: hashDocumento,
         hash: hashDocumento,
@@ -40,6 +47,8 @@ function iniciarIndexador() {
         autor: registrador,
         timestampMs,
       });
+    } catch (e) {
+      if (e.code !== 'P2002') throw e;
     }
   });
 

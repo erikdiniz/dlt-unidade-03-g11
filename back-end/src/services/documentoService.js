@@ -27,25 +27,25 @@ async function registrarDocumento({ hash, idProcesso }) {
   const timestampMs = Number(bloco.timestamp) * 1000;
 
   const dbDoc = await prisma.documento.upsert({
-    where: { id: hash },
-    update: {
-      idProcesso,
-      status: "PUBLICADO",
-      registrador: receipt.from,
-      timestamp: BigInt(timestampMs),
-      versao: 1,
-      hashSubstituto: null,
-    },
-    create: {
-      id: hash,
-      hash,
-      idProcesso,
-      status: "PUBLICADO",
-      registrador: receipt.from,
-      timestamp: BigInt(timestampMs),
-      versao: 1,
-    },
-  });
+  where: { hash: hash },
+  update: {
+    idProcesso,
+    status: "PUBLICADO",
+    registrador: receipt.from,
+    timestamp: BigInt(timestampMs),
+    versao: 1,
+    hashSubstituto: null,
+  },
+  create: {
+    id: hash,
+    hash,
+    idProcesso,
+    status: "PUBLICADO",
+    registrador: receipt.from,
+    timestamp: BigInt(timestampMs),
+    versao: 1,
+  },
+});
 
   await prisma.evento.create({
     data: {
