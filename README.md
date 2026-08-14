@@ -2,6 +2,20 @@
 
 Portal para registro, verificação e auditoria de documentos em blockchain (Ethereum/Hardhat).
 
+## O problema
+
+Processos judiciais dependem de documentos digitais (petições, sentenças, laudos, procurações) que são assinados e, a partir daí, devem permanecer inalterados. Em sistemas tradicionais, uma cópia pode ser editada depois da assinatura sem que o destinatário perceba com facilidade. O SPDI registra o hash SHA-256 do documento na blockchain no momento do registro, atrelado a um identificador de processo. Qualquer alteração posterior no arquivo produz um hash diferente, o que permite comprovar se o documento ainda é o mesmo que foi assinado e publicado — ou se foi adulterado.
+
+## Integrantes
+
+Problema especificado e solução proposta por Giovanne de Carvalho, Escola Superior da Magistratura da Paraíba
+Desenvolvedores:
+- Adriano Porto Andrade Júnior
+- Erik Diniz Beserra
+- Iorran Santos de Lira
+
+---
+
 Pré-requisitos: **Node.js** `v18+` e **npm** `v9+`. Três terminais (infra, backend e web). Sempre que o `hardhat node` reiniciar, a chain zera: faça o deploy de novo e atualize `CONTRACT_ADDRESS`.
 
 ---
