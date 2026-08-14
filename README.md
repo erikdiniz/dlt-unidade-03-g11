@@ -2,7 +2,7 @@
 
 Portal para registro, verificação e auditoria de documentos em blockchain (Ethereum/Hardhat).
 
-Pré-requisitos: **Node.js** `v18+` e **npm** `v9+`. Três terminais (nó Hardhat, back-end e web). Sempre que o `hardhat node` reiniciar, a chain zera: faça o deploy de novo e atualize `CONTRACT_ADDRESS`.
+Pré-requisitos: **Node.js** `v18+` e **npm** `v9+`. Três terminais (infra, backend e web). Sempre que o `hardhat node` reiniciar, a chain zera: faça o deploy de novo e atualize `CONTRACT_ADDRESS`.
 
 ---
 
